@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finger Frame</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stage" id="stage">
+    <video id="cam" playsinline muted autoplay></video>
+    <canvas id="overlay"></canvas>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="countdown" hidden aria-live="assertive">3</div>
+    <div id="hint">Starting camera…</div>
+    <div id="toast" hidden></div>
+
+    <div id="hud">
+      <div class="hud-line">pinch L/R · Space 3s snap · S snap · 0–9 effects · R rec · F full · P settings</div>
+      <div id="fps" hidden>-- fps</div>
+    </div>
+
+    <div id="tools">
+      <button id="btn-shot" type="button" title="Instant Snap (S)">Snap</button>
+      <button id="btn-timer" type="button" title="3s Hands-Free Snap (Space)">3s</button>
+      <button id="btn-gallery" type="button" title="View Snaps" hidden>Snaps (0)</button>
+      <button id="btn-rec" type="button" title="Record Video (R)">Rec</button>
+      <button id="btn-fs" type="button" title="Fullscreen (F)">Full</button>
+      <button id="btn-settings" type="button" title="Settings (P)">Settings</button>
+    </div>
+
+    <div id="rec-badge" hidden>● REC</div>
+
+    <div id="carousel-bar">
+      <button id="btn-prev" class="carousel-nav" type="button" title="Previous ([)">‹</button>
+      <b id="effect-name">Vaporwave</b>
+      <div id="carousel" role="tablist" aria-label="Live effects"></div>
+      <button id="btn-next" class="carousel-nav" type="button" title="Next (])">›</button>
+    </div>
+
+    <div id="settings-panel" hidden>
+      <div class="settings-head">
+        <strong>Studio Settings</strong>
+        <button id="settings-close" type="button" title="Close (Esc)">×</button>
+      </div>
+      <label>
+        <span>Frame style</span>
+        <select id="set-frame-style">
+          <option value="glow">Soft Glow</option>
+          <option value="brackets">Viewfinder</option>
+          <option value="cyber">Neon Cyber</option>
+          <option value="clean">Minimal</option>
+        </select>
+      </label>
+      <label>
+        <span>Backdrop dim</span>
+        <output id="val-dim"></output>
+        <input id="set-dim" type="range" min="0" max="0.75" step="0.05" />
+      </label>
+      <label>
+        <span>Smoothing</span>
+        <output id="val-smoothing"></output>
+        <input id="set-smoothing" type="range" min="0.005" max="0.12" step="0.005" />
+      </label>
+      <label>
+        <span>Pinch sensitivity</span>
+        <output id="val-pinch"></output>
+        <input id="set-pinch" type="range" min="0.25" max="0.6" step="0.01" />
+      </label>
+      <label>
+        <span>Effect scale</span>
+        <output id="val-scale"></output>
+        <input id="set-scale" type="range" min="0.5" max="2" step="0.05" />
+      </label>
+      <label>
+        <span>Transition (ms)</span>
+        <output id="val-transition"></output>
+        <input id="set-transition" type="range" min="0" max="1000" step="50" />
+      </label>
+      <label class="settings-check">
+        <input id="set-mirror" type="checkbox" />
+        <span>Mirror camera</span>
+      </label>
+      <label class="settings-check">
+        <input id="set-fps" type="checkbox" />
+        <span>Show FPS</span>
+      </label>
+      <div class="settings-actions">
+        <button id="settings-reset" type="button">Reset defaults</button>
+      </div>
+    </div>
+
+    <div id="snap-modal" hidden role="dialog" aria-modal="true" aria-label="Snap Preview">
+      <div class="snap-card">
+        <div class="snap-head">
+          <div>
+            <strong>Snap Studio</strong>
+            <span id="snap-meta" class="snap-meta"></span>
+          </div>
+          <button id="snap-close" type="button" title="Back to camera (Esc)">×</button>
+        </div>
+
+        <div class="snap-preview-wrap">
+          <canvas id="snap-preview"></canvas>
+        </div>
+
+        <div id="snap-strip" class="snap-strip" hidden></div>
+
+        <div class="snap-controls">
+          <div class="snap-group">
+            <span>Card</span>
+            <div class="pill-group" id="snap-style-pills">
+              <button type="button" data-style="polaroid" class="active">Polaroid</button>
+              <button type="button" data-style="cinema">Cinema</button>
+              <button type="button" data-style="clean">Clean</button>
+            </div>
+          </div>
+          <div class="snap-group">
+            <span>Aspect</span>
+            <div class="pill-group" id="snap-ratio-pills">
+              <button type="button" data-ratio="full" class="active">Full</button>
+              <button type="button" data-ratio="portrait">4:5</button>
+              <button type="button" data-ratio="square">1:1</button>
+              <button type="button" data-ratio="story">9:16</button>
+            </div>
+          </div>
+          <label class="snap-stamp-toggle">
+            <input id="snap-stamp" type="checkbox" checked />
+            <span>Stamp</span>
+          </label>
+        </div>
+
+        <div class="snap-actions">
+          <button id="snap-retake" type="button">Back to Camera</button>
+          <div class="snap-actions-right">
+            <button id="snap-copy" type="button">Copy</button>
+            <button id="snap-download" type="button" class="primary">Download PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
